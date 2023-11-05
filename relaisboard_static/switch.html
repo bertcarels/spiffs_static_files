@@ -50,6 +50,7 @@
 
     <br>
     <br>
+    <i class="material-icons refresh-icon" id="refresh1">lock</i>
     <br>
 
     <!-- Switch 1 -->
@@ -160,6 +161,10 @@
 
             document.getElementById(`lock1`).addEventListener("click", () => {
                 toggleLock();
+            });
+
+            document.getElementById(`refresh1`).addEventListener("click", () => {
+                getSwitchStatus();
             });
 
 
