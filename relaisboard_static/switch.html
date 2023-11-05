@@ -191,16 +191,23 @@
             }
 
             const mylabels = [];
+
             for (let i = 1; i <= 8; i++) {
                 mylabels[i] = document.getElementById(`text${i}`);
 
                 // Add event listener to update the switch status and send Ajax requests
-                mylabels[i].addEventListener("change", () => {
+                mylabels[i].addEventListener("change", function (event) {
+                    // Check if the change event was triggered programmatically
+                    if (!event.isTrusted) {
+                        // The change event was not triggered by a real user interaction
+                        return;
+                    }
                     updateLabelName(mylabels[i]);
                 });
             }
 
-            //getLabelNames();
+
+            getLabelNames();
             getSwitchStatus();
 
 
@@ -233,31 +240,66 @@
             function getLabelNames() {
 
 
-                const url = `https://your-backend-url.com/getlabelName?labelId=`;
+                const url = `http://%MDNSHOST_STATE%.local/label`;
                 var requrl = '';
 
-                for (let i = 1; i <= 8; i++) {
 
-                    requrl = url + i;
+                // requrl = url + "RELAIS_000" + i;
+                requrl = url;
 
-                    fetch(requrl, { method: "GET" })
-                        .then(response => {
-                            if (response.status === 200) {
-                                // Request successful
-                                console.log(`Switch ${switchId} is now ${newState ? "On" : "Off"}`);
-                                document.getElementById(`text${i}`).value = "response" + i;
-                            } else {
-                                // Handle error
-                                console.error(`Failed to update switch ${switchId}`);
-                                document.getElementById(`text${i}`).value = "error" + i;
+                fetch(requrl, { method: "GET" })
+                    .then(response => {
+                        if (response.status === 200) {
+                            // Request successful
+                            //console.log(`Switch ${switchId} is now ${newState ? "On" : "Off"}`);
+                            //document.getElementById(`text${i}`).value = "response" + i;
+                        } else {
+                            // Handle error
+                            console.error(`Failed to update switch ${switchId}`);
+                            document.getElementById(`text${i}`).value = "error" + i;
+                        }
+                        return response.json(); // Parse the JSON response
+                    })
+                    .then(data => {
+                        // Handle the JSON data here
+                        console.log(data);
+                        for (let key in data) {
+                            if (key.startsWith("RELAIS_")) {
+                                firstKey = key.charAt(key.length - 1);
+                                firstValue = data[key];
+
+                                switchElement = document.getElementById(`text${firstKey}`);
+
+                                // Update the checked state programmatically
+                                // or false
+
+                                // Trigger a manual upgrade to reflect the changes
+
+
+                            
+                                   
+                                    console.log(firstKey);
+                                    console.log(firstValue);
+                                    switchElement.value = firstValue;
+
+                               
+
+                                const event = new Event('change', { bubbles: true });
+                                switchElement.dispatchEvent(event);
+
                             }
-                        })
-                        .catch(error => {
-                            // Handle network error
-                            console.error("Network error:", error);
-                            document.getElementById(`text${i}`).value = "networkerror" + i;
-                        });
-                }
+
+
+                        }
+
+
+                    })
+                    .catch(error => {
+                        // Handle network error
+                        console.error("Network error:", error);
+                        document.getElementById(`text${i}`).value = "networkerror" + i;
+                    });
+
 
                 for (let i = 1; i <= 8; i++) {
                     document.getElementById('text${i}').classList.remove('is-dirty');
@@ -381,17 +423,20 @@
 
             // Function to send an Ajax request to update switch state
             function updateLabelName(labelElement) {
-                const labelId = labelElement.id;
-                const newName = labelElement.value;
-                const url = `https://your-backend-url.com/updateLabelName?labelId=${labelId}&newName=${newName}`;
+                const labelId = 'RELAIS_000' + labelElement.id.charAt(labelElement.id.length - 1);
+                const newState = labelElement.value;
+                var updateValue = newState;
+
+
+                const url = `http://%MDNSHOST_STATE%.local/label?id=${labelId}&value=${updateValue}`;
 
                 // You should replace the above URL with your actual backend endpoint
 
-                fetch(url, { method: "POST" })
+                fetch(url, { method: "GET" })
                     .then(response => {
                         if (response.status === 200) {
                             // Request successful
-                            console.log(`Switch ${labelId} is now ${newName}`);
+                            console.log(`Switch ${labelId} is now ${updateValue}`);
                         } else {
                             // Handle error
                             console.error(`Failed to update switch ${labelId}`);
