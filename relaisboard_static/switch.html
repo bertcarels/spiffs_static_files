@@ -263,7 +263,7 @@
             function getSwitchStatus() {
 
 
-                const url = `http://%MDNSHOST_STATE%.local/get`;
+                const url = `http://%MDNSHOST_STATE%.local/switch`;
                 var requrl = '';
 
 
@@ -347,7 +347,7 @@
                 }
 
 
-                const url = `http://%MDNSHOST_STATE%.local/store?id=${switchId}&value=${updateValue}`;
+                const url = `http://%MDNSHOST_STATE%.local/switch?id=${switchId}&value=${updateValue}`;
 
                 // You should replace the above URL with your actual backend endpoint
 
