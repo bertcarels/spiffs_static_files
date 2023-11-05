@@ -283,7 +283,10 @@
                                     console.log(firstValue);
                                     switchElement.value = firstValue;
 
-                               
+                                switchElement.classList.remove('is-dirty');
+                                switchElement.disabled = true;
+                                switchElement.classList.add('is-dirty');
+                                switchElement.disabled = true;    
 
                                 const event = new Event('change', { bubbles: true });
                                 switchElement.dispatchEvent(event);
@@ -300,18 +303,6 @@
                         console.error("Network error:", error);
                         document.getElementById(`text${i}`).value = "networkerror" + i;
                     });
-
-
-                //
-                for (let i = 1; i <= 8; i++) {
-                    document.getElementById(`text${i}`).classList.remove('is-dirty');
-                }
-
-                for (let i = 1; i <= 8; i++) {
-                    document.getElementById(`text${i}`).disabled = true;
-                    document.getElementById(`text${i}`).classList.add('is-dirty');
-                    document.getElementById(`text${i}`).disabled = true;
-                }
             }
 
             // Function to send an Ajax request to update switch state
