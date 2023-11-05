@@ -170,8 +170,8 @@
             });
 
             document.getElementById(`refresh1`).addEventListener("click", () => {
-                getLabelNames();
                 getSwitchStatus();
+                getLabelNames();
             });
 
 
@@ -302,9 +302,9 @@
                     });
 
 
-                for (let i = 1; i <= 8; i++) {
-                    document.getElementById('text${i}').classList.remove('is-dirty');
-                }
+                //for (let i = 1; i <= 8; i++) {
+                //    document.getElementById('text${i}').classList.remove('is-dirty');
+                //}
 
                 for (let i = 1; i <= 8; i++) {
                     document.getElementById(`text${i}`).disabled = true;
