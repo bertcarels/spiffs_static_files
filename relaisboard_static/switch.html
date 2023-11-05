@@ -302,14 +302,15 @@
                     });
 
 
+                //
                 //for (let i = 1; i <= 8; i++) {
                 //    document.getElementById('text${i}').classList.remove('is-dirty');
                 //}
 
                 for (let i = 1; i <= 8; i++) {
-                    document.getElementById(`text${i}`).disabled = true;
+                    document.getElementById('text${i}').disabled = true;
                     document.getElementById('text${i}').classList.add('is-dirty');
-                    document.getElementById(`text${i}`).disabled = true;
+                    document.getElementById('text${i}').disabled = true;
                 }
             }
 
